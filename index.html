@@ -24,8 +24,8 @@
     background: #0003; border-radius: 50%; transform: translateX(-50%);
     animation: shadow 0.8s cubic-bezier(.3,0,.7,1) infinite alternate;
   }
-  svg { display: block; width: 100%; transform-origin: 50% 100%; animation: squish 0.8s ease-in-out infinite alternate; }
-  .spin { animation: roll 1.6s linear infinite; transform-origin: 50% 50%; }
+  .squish { width: 100%; transform-origin: 50% 100%; animation: squish 0.8s ease-in-out infinite alternate; }
+  .spin { display: block; width: 100%; height: auto; animation: roll 1.6s linear infinite; transform-origin: 50% 50%; user-select: none; -webkit-user-drag: none; }
   @keyframes bounce { from { transform: translateY(18vh); } to { transform: translateY(-18vh); } }
   @keyframes shadow { from { transform: translateX(-50%) scale(1.2); opacity: .5; } to { transform: translateX(-50%) scale(.5); opacity: .15; } }
   @keyframes squish { 0% { transform: scale(1.15, .85); } 25% { transform: scale(1,1); } 100% { transform: scale(.95, 1.05); } }
@@ -40,30 +40,9 @@
   <div class="stage">
     <div class="wrap">
       <div class="shadow"></div>
-      <svg viewBox="0 0 200 200" aria-label="Bouncing Spheal">
-        <g class="spin">
-          <!-- flippers -->
-          <ellipse cx="28" cy="125" rx="16" ry="11" fill="#5b9fd6" transform="rotate(-30 28 125)"/>
-          <ellipse cx="172" cy="125" rx="16" ry="11" fill="#5b9fd6" transform="rotate(30 172 125)"/>
-          <!-- body -->
-          <circle cx="100" cy="105" r="82" fill="#6db3e8"/>
-          <!-- belly / face -->
-          <ellipse cx="100" cy="130" rx="58" ry="46" fill="#f4f1e6"/>
-          <!-- eyes -->
-          <circle cx="68" cy="88" r="9" fill="#222"/>
-          <circle cx="132" cy="88" r="9" fill="#222"/>
-          <circle cx="71" cy="85" r="3" fill="#fff"/>
-          <circle cx="135" cy="85" r="3" fill="#fff"/>
-          <!-- nose & mouth -->
-          <ellipse cx="100" cy="106" rx="9" ry="6" fill="#222"/>
-          <path d="M82 120 Q100 138 118 120" stroke="#222" stroke-width="3" fill="#ff8aa0" stroke-linejoin="round"/>
-          <!-- whisker dots -->
-          <circle cx="82" cy="110" r="1.8" fill="#888"/><circle cx="118" cy="110" r="1.8" fill="#888"/>
-          <!-- cheeks -->
-          <circle cx="52" cy="108" r="7" fill="#ff9db0" opacity=".7"/>
-          <circle cx="148" cy="108" r="7" fill="#ff9db0" opacity=".7"/>
-        </g>
-      </svg>
+      <div class="squish">
+        <img class="spin" src="spheal.png" alt="Bouncing Spheal">
+      </div>
     </div>
   </div>
   <div class="footer">spheal spheal spheal spheal spheal</div>
